@@ -1,0 +1,583 @@
+main img {
+    width: 90%;
+    height: 500px;
+}
+
+body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to bottom, var(--dark-background), var(--light-background));
+    flex: 1;
+}
+
+.main-title {
+    font-family: var(--titles-font);
+    color: var(--main-font-color);
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    text-decoration: underline;
+    text-align: center;
+}
+
+.img-main{
+    background-color: var(--dark-background);
+    display: flex;
+    justify-content: center;
+}
+
+.products-presentation {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.products-title {
+    display: flex;
+    justify-content: center;
+    color: var(--main-font-color);
+    font-family: var(--titles-font);
+    text-decoration: underline;
+    margin: 20px 0;
+}
+
+.main-products {
+    background: linear-gradient(to bottom, var(--dark-background), var(--light-background));
+
+}
+
+/* Pagina servicios - clases del section de tortas */
+
+.tortas-section {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.tortas-card {
+  position: relative;
+  background: #ffffff88;
+  border: 3px solid var(--light-background);
+  border-radius: 15px;
+  padding: 60px 20px 20px;
+  width: 90vw;
+  box-shadow: 0 6px 18px rgba(0,0,0),
+              inset 0px 0px 20px var(--light-background);
+  margin-bottom: 60px;
+}
+
+.tortas-title {
+  font-family: var(--titles-font);
+  position: absolute;
+  top: -25px;
+  left: 20px;
+  background: var(--light-background);
+  padding: 10px 20px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tortas-items {
+  display: flex;
+  gap: 20px;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.torta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--main-font);
+  background: #f9f9f9;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 350px;
+  height: 240px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+
+
+.torta img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.torta:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0px 0px 20px var(--dark-background);
+}
+.torta h3 {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.torta p {
+  font-size: 0.9rem;
+  color: #444;
+  padding: 0 10px;
+}
+
+.precio {
+  display: block;
+  margin: 10px 0;
+  font-weight: bold;
+  color: #222;
+}
+
+/* Transicion para que los diferentes section (Tortas, Postres etc.) aparezcan de manera intercalada por el lado izquierdo y/o el lado derecho de la pantalla */
+/* Tambien se logro que si los los items dentro de los section ingresan por la parte derecha de la caja, el border derecho no aparezca hasta que terminen de ingresar, y lo mismo si ingresan por la 
+parte izquierda */
+
+@keyframes cargaIzq {
+  0% {
+    opacity: 0;
+    transform: translateX(-500px);
+    border-right: none;
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(0);
+    border-right: none;
+  }
+  100% {
+    opacity: 1;
+    border-right: 3px solid var(--light-background);
+  }
+}
+
+@keyframes cargaDer {
+  0% {
+    opacity: 0;
+    transform: translateX(500px);
+    border-left: none;
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(0);
+    border-left: none;
+  }
+  100% {
+    opacity: 1;
+    border-left: 3px solid var(--light-background);
+  }
+}
+
+.tortas-card {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-duration: 2s;
+  animation-timing-function: ease-out;
+}
+
+#c1, #c3 {
+  animation-name: cargaIzq;
+}
+
+#c2, #c4 {
+  animation-name: cargaDer;
+}
+
+#c1 { animation-delay: 0.2s; }
+#c2 { animation-delay: 0.4s; }
+#c3 { animation-delay: 0.6s; }
+#c4 { animation-delay: 0.8s; }
+
+/* ================================================= */
+
+/* Transicion para que cada item de los section se posicione dentro de sus respectivas cajas apareciendo en la pantalla de manera intercalada
+en el sentido opuesto al sentido en el que aparecen los section */
+
+
+@keyframes cargaIzq-c {
+  from {
+    opacity: 0;
+    transform: translateX(-1100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cargaDer-c {
+  from {
+    opacity: 0;
+    transform: translateX(1100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#c1-2, #c2-2, #c3-2, #c1-4, #c2-4, #c3-4, #c1-1, #c2-1, #c3-1, #c1-3, #c2-3, #c3-3 {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-duration: 1.8s;
+  animation-timing-function: ease-out;
+}
+
+#c1-2, #c2-2, #c3-2, #c1-4, #c2-4, #c3-4 {
+  animation-name: cargaIzq-c;
+}
+
+#c1-1, #c2-1, #c3-1, #c1-3, #c2-3, #c3-3 {
+  animation-name: cargaDer-c;
+}
+
+#c1-1, #c3-2, #c1-3, #c3-4 { animation-delay: 0.4s; }
+#c2-1, #c2-2, #c2-3, #c2-4 { animation-delay: 0.6s; }
+#c3-1, #c1-2, #c3-3, #c1-4 { animation-delay: 0.8s; }
+
+/* ====================================================== */
+
+/* Pagina equipos - clases del section de equipo */
+
+.equipo {
+  text-align: center;
+  padding: 0px 20px;
+}
+
+.cards-equipo {
+  padding: 2rem .5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card-equipo {
+  font-family: var(--main-font);
+  background: var(--light-background);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 250px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card-equipo:hover {
+  transform: translateY(-5px);
+}
+
+.card-equipo img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.rol {
+  font-weight: bold;
+  color: #b5651d;
+  margin: 5px 0;
+}
+
+.bio {
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* Transicion para que los miembors del equipo aparezcan 1 por 1 desde el borde derecho */
+
+@keyframes carga-Y {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#e1, #e3, #e5, #e7 {
+  opacity: 0;                
+  animation: carga-Y 0.8s ease-out forwards;
+  animation-delay: 0.8s;      
+}
+
+#e1 { animation-delay: 0.2s; }
+#e3 { animation-delay: 0.6s; }
+#e5 { animation-delay: 1.0s; }
+#e7 { animation-delay: 1.4s; }
+
+
+@keyframes carga-Y- {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#e2, #e4, #e6 {
+  opacity: 0;                
+  animation: carga-Y- 0.8s ease-out forwards;
+  animation-delay: 0.8s;      
+}
+
+#e2 { animation-delay: 0.4s; }
+#e4 { animation-delay: 0.8s; }
+#e6 { animation-delay: 1.2s; }
+
+/* ====================================================== */
+
+
+/* Pagina de Contacto - Clase del formulario */
+
+.formulario {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #c7c7c7;
+  border-radius: var(--medium-border-radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: sans-serif;
+}
+
+.formulario label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+  border-color: #b5651d;
+  outline: none;
+  box-shadow: 0 0 4px rgba(181, 101, 29, 0.3);
+}
+
+.formulario label, input, textarea {
+    font-family: var(--main-font);
+}
+
+.formulario button {
+    width: auto;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 40vw;
+    font-size: large;
+}
+
+form button {
+    width: 290px;
+}
+
+
+/* ====================================================== */
+
+
+/* Pagina del detalle de tortas - clase de las cards */
+
+.tortas-card-detail {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;          
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+
+.tortas-items-detail {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff88;
+  border: 3px solid var(--light-background);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+.detail-title {
+  text-align: center;
+  font-family: var(--titles-font);
+  color: var(--main-font-color);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  border-bottom: 2px solid ;
+}
+
+
+.detail-body {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;    
+  gap: 20px;
+}
+
+
+.tortas-detail-img {
+  height: 350px;
+  width: 350px;
+  flex-shrink: 0;
+  box-shadow: 0px 0px 10px var(--light-background);
+  border-radius: var(--medium-border-radius);
+}
+
+.tortas-detail-img img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;  
+  border-radius: var(--medium-border-radius);
+}
+
+
+.tortas-detail-p {
+  width: 350px;
+  font-family: var(--main-font);
+  font-size: 16px;
+  line-height: 1.4;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+@keyframes carga-X-Details {
+  0% {
+    opacity: 0;
+    transform: translateX(-300px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#d1, #d3 {
+  opacity: 0;                
+  animation: carga-X-Details 0.8s ease forwards;
+  animation-delay: 0.8s;      
+}
+
+#d1 { animation-delay: 0.2s; }
+#d3 { animation-delay: 0.6s; }
+
+
+
+
+@keyframes carga-X-Details-Opp {
+  0% {
+    opacity: 0;
+    transform: translateX(300px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#d2, #d4 {
+  opacity: 0;                
+  animation: carga-X-Details-Opp 0.8s ease forwards;
+  animation-delay: 0.8s;      
+}
+
+#d2 { animation-delay: 0.2s; }
+#d4 { animation-delay: 0.6s; }
+
+
+@keyframes carga-Y-Details-d5 {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#d5 {
+  opacity: 0;                
+  animation: carga-Y-Details-d5 0.8s ease forwards;
+  animation-delay: 0.8s;      
+}
+
+#d5 { animation-delay: 0.8s; }
+
+
+/* ===================================================================== */
+
+@media(max-width: 850px) {
+  main img {
+    height: 400px;
+    width: 100%;
+  }
+
+  form {
+    width: 65vw;
+  }
+}
+
+@media(max-width: 650px) {
+  main img {
+    height: 290px;
+    width: 100%;
+  }
+}
+
+
+
+@media(max-width: 450px) {
+
+  .torta {
+    height: 260px;
+  }
+
+  .sign p {
+    text-align: center;
+    margin-top: 5px;
+    font-size: 14px;
+  }
+
+  main img {
+    height: 260px;
+    width: 100%;
+  }
+
+  form {
+    width: 80vw;
+  }
+
+}

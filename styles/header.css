@@ -1,0 +1,107 @@
+.header {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    height: 100px;
+}
+
+.logo img {
+    height: 100px;
+    border-radius: var(--medium-border-radius);
+    margin-top: 4px;
+}
+
+nav {
+    box-shadow: 0px 0px 10px #ffffff52;
+}
+
+.navBar {
+    display: flex;
+    justify-content: center;
+    height: 110px;
+    background: linear-gradient(to bottom, #111111, #303030);
+
+}
+
+.sign {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    background-color: #434343;
+    color: var(--main-font-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--main-font);
+}
+
+/* .navBarTitle{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.555);
+    width: 300px;
+    margin-top: 20px;
+    border-radius: 20px;
+    height: 60px;
+    background-color: rgba(240, 248, 255, 0.507);
+    box-shadow: inset 0px 0px 20px rgba(255, 255, 255, 0.705);
+}
+
+.navBarTitle h1, h5 {
+    font-family: var(--titles-font);
+    margin: 0;
+    color: var(--main-font-color);
+}
+
+.navBarTitle h5 {
+    font-weight: 300;
+}
+
+.navBarTitle h5::before, h5::after {
+    content: " - ";
+}
+ */
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    justify-content: space-around;
+    height: 60px;
+    align-items: center;
+    background: linear-gradient(to bottom, #303030, var(--dark-background));
+}
+
+.navbar-links li a {
+    font-family: var(--main-font);
+    color: var(--main-font-color);
+    text-decoration: none;
+    position: relative;
+    
+}
+
+.navbar-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;        
+  width: 0;
+  height: 2px;
+  background: var(--light-background);
+  transition: width 0.3s ease;
+}
+
+.navbar-links li a:hover::after {
+  width: 100%;
+}
+
+@media(max-width: 400px) {
+    .navbar-links {
+        font-size: 15px;
+        justify-content: space-evenly;
+    }
+}
