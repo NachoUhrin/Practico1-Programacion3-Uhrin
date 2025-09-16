@@ -74,6 +74,7 @@ nav {
     height: 60px;
     align-items: center;
     background: linear-gradient(to bottom, #303030, var(--dark-background));
+    box-shadow: inset 0 -10px 10px -10px #ffffff8a;
 }
 
 .navbar-links li a {
@@ -103,5 +104,22 @@ nav {
     .navbar-links {
         font-size: 15px;
         justify-content: space-evenly;
+        height: 100px;
+        flex-direction: column;
+    }
+
+    nav {
+        height: 100px;
     }
 }
+
+.navbar-links li::before{
+    content: " → ";
+    color: var(--light-background);
+}
+
+.navbar-links li:hover::after {
+    content: " ← ";
+    color: var(--light-background);
+}
+
